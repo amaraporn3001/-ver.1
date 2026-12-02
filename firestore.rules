@@ -1,0 +1,231 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Equipment validation helper matching firebase-blueprint.json
+    function isValidEquipment(data) {
+      return data.keys().hasAll([
+          'id',
+          'muCode',
+          'assetNumber',
+          'name',
+          'category',
+          'location',
+          'status',
+          'checked',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'rowNo',
+          'muCode',
+          'assetNumber',
+          'name',
+          'nameEn',
+          'brand',
+          'model',
+          'category',
+          'location',
+          'status',
+          'checked',
+          'fiscalYear',
+          'startUseDate',
+          'moveDate',
+          'remarks',
+          'auditor',
+          'img',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string && data.id.size() >= 1 && data.id.size() <= 120
+        && (!('rowNo' in data) || (data.rowNo is int && data.rowNo >= 1 && data.rowNo <= 100000))
+        && data.muCode is string && data.muCode.size() >= 1 && data.muCode.size() <= 64
+        && data.assetNumber is string && data.assetNumber.size() >= 1 && data.assetNumber.size() <= 80
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && (!('nameEn' in data) || (data.nameEn is string && data.nameEn.size() <= 200))
+        && (!('brand' in data) || (data.brand is string && data.brand.size() <= 80))
+        && (!('model' in data) || (data.model is string && data.model.size() <= 80))
+        && data.category in [
+          'lab_medical',
+          'office_furniture',
+          'general_equipment',
+          'it_computing',
+          'av_multimedia'
+        ]
+        && data.location is string && data.location.size() >= 1 && data.location.size() <= 160
+        && data.status in ['ใช้งาน', 'ตรวจนับแล้ว', 'รอเลข MU']
+        && data.checked is string && data.checked.size() >= 1 && data.checked.size() <= 40
+        && (!('fiscalYear' in data) || (data.fiscalYear is string && data.fiscalYear.size() <= 16))
+        && (!('startUseDate' in data) || (data.startUseDate is string && data.startUseDate.size() <= 40))
+        && (!('moveDate' in data) || (data.moveDate is string && data.moveDate.size() <= 40))
+        && (!('remarks' in data) || (data.remarks is string && data.remarks.size() <= 300))
+        && (!('auditor' in data) || (data.auditor is string && data.auditor.size() <= 120))
+        && (!('img' in data) || (data.img is string && data.img.size() <= 200000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Loan validation helper matching firebase-blueprint.json
+    function isValidLoan(data) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'code',
+          'isExternal',
+          'borrower',
+          'borrowDate',
+          'dueDate',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'name',
+          'code',
+          'isExternal',
+          'department',
+          'borrower',
+          'detail',
+          'borrowDate',
+          'dueDate',
+          'returnDate',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id) && data.id.size() <= 80
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 200
+        && data.code is string && data.code.size() <= 80
+        && data.isExternal is bool
+        && (!('department' in data) || (data.department is string && data.department.size() <= 120))
+        && data.borrower is string && data.borrower.size() >= 1 && data.borrower.size() <= 120
+        && (!('detail' in data) || (data.detail is string && data.detail.size() <= 400))
+        && data.borrowDate is string && data.borrowDate.size() >= 1 && data.borrowDate.size() <= 40
+        && data.dueDate is string && data.dueDate.size() >= 1 && data.dueDate.size() <= 40
+        && (!('returnDate' in data) || (data.returnDate is string && data.returnDate.size() <= 40))
+        && data.status in ['borrowing', 'returned']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Audit task validation helper matching firebase-blueprint.json
+    function isValidAudit(data) {
+      return data.keys().hasAll([
+          'key',
+          'day',
+          'quarter',
+          'title',
+          'sub',
+          'status',
+          'completed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'key',
+          'day',
+          'quarter',
+          'title',
+          'sub',
+          'status',
+          'completed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.key is string && data.key.size() >= 3 && data.key.size() <= 20 && data.key.matches('^[1-4]-[0-9]{1,2}$')
+        && data.day is int && data.day >= 1 && data.day <= 31
+        && data.quarter is int && data.quarter >= 1 && data.quarter <= 4
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && data.sub is string && data.sub.size() >= 1 && data.sub.size() <= 240
+        && data.status in [
+          'รอตรวจนับ',
+          'ตามกำหนดการ',
+          'เร่งด่วน',
+          'กำหนดล่วงหน้า',
+          'ตรวจนับแล้ว',
+          'ปกติ',
+          'ปิดรอบปีงบ 70'
+        ]
+        && data.completed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // /equipment collection (schema-validated ward workspace, no login required)
+    match /equipment/{equipmentId} {
+      allow get: if isValidId(equipmentId);
+      allow list: if true;
+      allow create: if isValidId(equipmentId)
+        && isValidEquipment(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(equipmentId)
+        && isValidEquipment(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['img', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['status', 'checked', 'updatedAt'])
+        );
+    }
+
+    // /loans collection (schema-validated ward workspace, no login required)
+    match /loans/{loanId} {
+      allow get: if isValidId(loanId);
+      allow list: if true;
+      allow create: if isValidId(loanId)
+        && isValidLoan(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(loanId)
+        && isValidLoan(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status == 'borrowing'
+        && incoming().status == 'returned'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'returnDate', 'updatedAt']);
+    }
+
+    // /audits collection (schema-validated ward workspace, no login required)
+    match /audits/{auditId} {
+      allow get: if isValidId(auditId);
+      allow list: if true;
+      allow create: if isValidId(auditId)
+        && isValidAudit(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(auditId)
+        && isValidAudit(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().completed == false
+        && (
+          (
+            incoming().completed == true
+            && incoming().status == 'ตรวจนับแล้ว'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'completed', 'updatedAt'])
+          )
+          || incoming().diff(existing()).affectedKeys().hasOnly(['title', 'sub', 'status', 'updatedAt'])
+        );
+    }
+  }
+}

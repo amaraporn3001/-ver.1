@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "EquipmentItem": {
+      "title": "EquipmentItem",
+      "description": "Medical or ward capital equipment item tracked in the Geriatric Ward (IPD Floor 2).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Display identifier combining MU code and asset number"
+        },
+        "muCode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "MU sticker code or PENDING code"
+        },
+        "assetNumber": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Official hospital asset number"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Equipment name"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "lab_medical",
+            "office_furniture",
+            "general_equipment",
+            "it_computing",
+            "av_multimedia"
+          ],
+          "description": "Equipment category"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Room or storage location"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ใช้งาน", "ตรวจนับแล้ว", "รอเลข MU"],
+          "description": "Current operational/audit status"
+        },
+        "checked": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Last checked Thai Buddhist date label"
+        },
+        "rowNo": {
+          "type": "integer",
+          "description": "Original PDF inventory row number (1-250)"
+        },
+        "nameEn": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "English asset name"
+        },
+        "brand": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Asset brand"
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Asset model"
+        },
+        "fiscalYear": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Fiscal year (e.g. 2569)"
+        },
+        "startUseDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Date equipment started use"
+        },
+        "moveDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Scheduled or actual move date"
+        },
+        "remarks": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Inventory remarks and notes"
+        },
+        "auditor": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Last auditor name"
+        },
+        "img": {
+          "type": "string",
+          "maxLength": 200000,
+          "description": "Optional image URL or compressed thumbnail data URI"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "muCode",
+        "assetNumber",
+        "name",
+        "category",
+        "location",
+        "status",
+        "checked",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LoanRecord": {
+      "title": "LoanRecord",
+      "description": "Borrow/return record for internal or inter-departmental equipment loans.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Loan record identifier"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Borrowed equipment name"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Equipment code"
+        },
+        "isExternal": {
+          "type": "boolean",
+          "description": "Whether borrowed from another department"
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Source department when external"
+        },
+        "borrower": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Borrower or recorder display name"
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Additional borrow details"
+        },
+        "borrowDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Date borrowed"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Scheduled return date"
+        },
+        "returnDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Actual return date when returned"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["borrowing", "returned"],
+          "description": "Loan status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "code",
+        "isExternal",
+        "borrower",
+        "borrowDate",
+        "dueDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditTask": {
+      "title": "AuditTask",
+      "description": "Scheduled or completed equipment audit task for a fiscal year quarter and day.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[1-4]-[0-9]{1,2}$",
+          "description": "Composite quarter-day key (e.g. 1-15)"
+        },
+        "day": {
+          "type": "integer",
+          "description": "Day of month (1-31)"
+        },
+        "quarter": {
+          "type": "integer",
+          "description": "Fiscal quarter (1-4)"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Audit task title"
+        },
+        "sub": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Room and inspector subtitle"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "รอตรวจนับ",
+            "ตามกำหนดการ",
+            "เร่งด่วน",
+            "กำหนดล่วงหน้า",
+            "ตรวจนับแล้ว",
+            "ปกติ",
+            "ปิดรอบปีงบ 70"
+          ],
+          "description": "Audit status"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the audit task is completed"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "key",
+        "day",
+        "quarter",
+        "title",
+        "sub",
+        "status",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/equipment/{equipmentId}": {
+      "schema": { "$ref": "#/entities/EquipmentItem" },
+      "description": "Geriatric ward capital equipment inventory items"
+    },
+    "/loans/{loanId}": {
+      "schema": { "$ref": "#/entities/LoanRecord" },
+      "description": "Equipment borrow and return records"
+    },
+    "/audits/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditTask" },
+      "description": "Fiscal year 2570 audit calendar tasks"
+    }
+  }
+}

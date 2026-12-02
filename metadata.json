@@ -1,0 +1,6 @@
+{
+  "name": "ระบบครุภัณฑ์ผู้สูงอายุ",
+  "description": "ระบบบริหารจัดการ ตรวจนับ และติดตามครุภัณฑ์ทางการแพทย์ แผนกผู้สูงอายุ (IPD ชั้น 2)",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ — ครุภัณฑ์แผนกผู้สูงอายุ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5d8fc65f60ab8223===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005E38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#16794B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#E6F4EC',
+        'light-on-primary-tint': '#00391F',
+        'light-secondary': '#456650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4E9CD',
+        'light-on-secondary-container': '#173724',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EBEFE8',
+        'light-surface-container-high': '#E5E9E3',
+        'light-on-surface': '#181D19',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#566158',
+        'light-outline-variant': '#BEC9BF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Thai"', 'sans-serif'],
+        'headline': ['"Noto Sans Thai"', 'sans-serif'],
+        'title': ['"Noto Sans Thai"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-gutter-xl">
+    <!-- Top Accessibility Font Scale Bar -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary-tint text-light-on-primary-tint">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">elderly</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">แผนกผู้สูงอายุ</span>
+      </div>
+
+      <div class="inline-flex items-center gap-1 bg-light-surface-container-lowest border border-light-outline-variant rounded-full p-1" role="group" aria-label="ปรับขนาดตัวอักษร">
+        <button type="button" onclick="adjustFontScale(-1)" aria-label="ลดขนาดตัวอักษร" class="w-9 h-9 rounded-full flex items-center justify-center text-light-primary hover:bg-light-primary-tint transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ก-</span>
+        </button>
+        <span id="font-scale-label" class="px-1.5 font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">ปกติ</span>
+        <button type="button" onclick="adjustFontScale(1)" aria-label="เพิ่มขนาดตัวอักษร" class="w-9 h-9 rounded-full flex items-center justify-center text-light-primary hover:bg-light-primary-tint transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">ก+</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Login Card -->
+    <main class="my-auto py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-16 h-16 rounded-xl bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[34px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">medical_services</span>
+        </div>
+        <h1 class="font-headline text-display-lg-mobile text-light-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          ระบบครุภัณฑ์ผู้สูงอายุ
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
+          เข้าสู่ระบบด้วยอีเมลและชื่อผู้ใช้งาน เพื่อบันทึกและติดตามครุภัณฑ์ประจำหอผู้ป่วย
+        </p>
+      </div>
+
+      <form id="login-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">อีเมล (Email)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-outline text-[20px] pointer-events-none" aria-hidden="true">mail</span>
+            <input id="email-input" type="email" required value="kanda.s@hospital.go.th" placeholder="name@hospital.go.th" inputmode="email" aria-describedby="email-hint" class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint">
+          </div>
+          <span id="email-hint" class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">ใช้อีเมลโรงพยาบาลเพื่อยืนยันตัวตน</span>
+        </label>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ชื่อผู้ใช้งาน (Username)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-light-outline text-[20px] pointer-events-none" aria-hidden="true">badge</span>
+            <input id="username-input" type="text" required value="พว.กานดา" placeholder="เช่น พว.กานดา หรือ นพ.วิชัย" aria-describedby="username-hint" class="w-full min-h-[48px] pl-11 pr-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint">
+          </div>
+          <span id="username-hint" class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">ชื่อนี้จะแสดงบนแถบด้านบนตลอดการใช้งาน</span>
+        </label>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 w-full min-h-[52px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-[0.99] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+          <span data-design-text-token="label-lg">เข้าสู่ระบบ</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="text-center flex flex-col gap-1">
+      <p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
+        พัฒนาโดย RNอมราพร
+      </p>
+      <p class="font-label text-label-sm text-light-outline" data-design-text-token="label-sm">
+        กลุ่มงานการพยาบาลผู้ป่วยสูงอายุ · เวอร์ชัน 1.0
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const SCALES = [
+      { value: 0.9, label: 'เล็ก' },
+      { value: 1.0, label: 'ปกติ' },
+      { value: 1.15, label: 'ใหญ่' },
+      { value: 1.3, label: 'ใหญ่มาก' }
+    ];
+    let scaleIdx = 1;
+    try {
+      const saved = localStorage.getItem('gac_font_scale_idx');
+      if (saved !== null && SCALES[Number(saved)]) scaleIdx = Number(saved);
+    } catch (e) {}
+
+    function applyFontScale() {
+      const scale = SCALES[scaleIdx].value;
+      document.querySelectorAll('[data-design-text-token]').forEach((el) => {
+        if (!el.dataset.baseSize) {
+          const cs = getComputedStyle(el);
+          el.dataset.baseSize = parseFloat(cs.fontSize);
+          el.dataset.baseLine = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+        }
+        el.style.fontSize = (parseFloat(el.dataset.baseSize) * scale).toFixed(1) + 'px';
+        el.style.lineHeight = (parseFloat(el.dataset.baseLine) * scale).toFixed(1) + 'px';
+      });
+      const lbl = document.getElementById('font-scale-label');
+      if (lbl) lbl.textContent = SCALES[scaleIdx].label;
+    }
+
+    function adjustFontScale(delta) {
+      scaleIdx = Math.max(0, Math.min(SCALES.length - 1, scaleIdx + delta));
+      try { localStorage.setItem('gac_font_scale_idx', String(scaleIdx)); } catch (e) {}
+      applyFontScale();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('email-input').value.trim();
+      const username = document.getElementById('username-input').value.trim() || 'พว.กานดา';
+      try {
+        localStorage.setItem('gac_email', email);
+        localStorage.setItem('gac_username', username);
+      } catch (err) {}
+      window.location.href = '../equipment-list/EquipmentList.html';
+    });
+
+    window.addEventListener('DOMContentLoaded', applyFontScale);
+  </script>
+
+
+</body></html>

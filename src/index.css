@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-light-primary: #005E38;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #16794B;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-primary-tint: #E6F4EC;
+  --color-light-on-primary-tint: #00391F;
+  --color-light-secondary: #456650;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #C4E9CD;
+  --color-light-on-secondary-container: #173724;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F6FBF4;
+  --color-light-on-background: #181D19;
+  --color-light-surface: #F6FBF4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F5EE;
+  --color-light-surface-container: #EBEFE8;
+  --color-light-surface-container-high: #E5E9E3;
+  --color-light-on-surface: #181D19;
+  --color-light-on-surface-variant: #3F4941;
+  --color-light-outline: #566158;
+  --color-light-outline-variant: #BEC9BF;
+
+  --font-display: "Noto Sans Thai", sans-serif;
+  --font-headline: "Noto Sans Thai", sans-serif;
+  --font-title: "Noto Sans Thai", sans-serif;
+  --font-body: "Noto Sans Thai", sans-serif;
+  --font-label: "Noto Sans Thai", sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Thai", monospace;
+}
+
+:root {
+  --font-scale: 1;
+}
+
+body {
+  background-color: #F6FBF4;
+  color: #181D19;
+  font-family: "Noto Sans Thai", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Scalable design text tokens matching Stitch gac_font_scale_idx */
+.text-token-display-mobile {
+  font-size: calc(26px * var(--font-scale));
+  line-height: calc(34px * var(--font-scale));
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.text-token-headline-lg {
+  font-size: calc(24px * var(--font-scale));
+  line-height: calc(32px * var(--font-scale));
+  font-weight: 700;
+}
+
+.text-token-headline-md {
+  font-size: calc(20px * var(--font-scale));
+  line-height: calc(28px * var(--font-scale));
+  font-weight: 600;
+}
+
+.text-token-title-md {
+  font-size: calc(17px * var(--font-scale));
+  line-height: calc(24px * var(--font-scale));
+  font-weight: 600;
+}
+
+.text-token-body-lg {
+  font-size: calc(16px * var(--font-scale));
+  line-height: calc(24px * var(--font-scale));
+  font-weight: 400;
+}
+
+.text-token-body-md {
+  font-size: calc(15px * var(--font-scale));
+  line-height: calc(22px * var(--font-scale));
+  font-weight: 400;
+}
+
+.text-token-label-lg {
+  font-size: calc(15px * var(--font-scale));
+  line-height: calc(20px * var(--font-scale));
+  font-weight: 600;
+}
+
+.text-token-label-sm {
+  font-size: calc(13px * var(--font-scale));
+  line-height: calc(18px * var(--font-scale));
+  font-weight: 500;
+}
+
+.text-token-mono-md {
+  font-size: calc(14px * var(--font-scale));
+  line-height: calc(20px * var(--font-scale));
+  font-weight: 500;
+}

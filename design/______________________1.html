@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รับเข้าพัสดุ/ครุภัณฑ์ — ครุภัณฑ์แผนกผู้สูงอายุ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5d8fc65f60ab8223===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005E38',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#16794B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-primary-tint': '#E6F4EC',
+        'light-on-primary-tint': '#00391F',
+        'light-secondary': '#456650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4E9CD',
+        'light-on-secondary-container': '#173724',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EBEFE8',
+        'light-surface-container-high': '#E5E9E3',
+        'light-on-surface': '#181D19',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#566158',
+        'light-outline-variant': '#BEC9BF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans Thai"', 'sans-serif'],
+        'headline': ['"Noto Sans Thai"', 'sans-serif'],
+        'title': ['"Noto Sans Thai"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-surface flex flex-col">
+    <!-- Persistent Top App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">elderly</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">ครุภัณฑ์ผู้สูงอายุ</h1>
+          <div class="flex items-center gap-1 text-light-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person</span>
+            <span id="active-username" class="font-label text-label-sm truncate" data-design-text-token="label-sm">พว.กานดา</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-0.5 bg-light-surface-container-low border border-light-outline-variant rounded-full p-0.5 shrink-0" role="group" aria-label="ปรับขนาดตัวอักษร">
+        <button type="button" onclick="adjustFontScale(-1)" aria-label="ลดขนาดตัวอักษร" class="w-8 h-8 rounded-full flex items-center justify-center text-light-primary hover:bg-light-primary-tint">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ก-</span>
+        </button>
+        <span id="font-scale-label" class="px-1 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">ปกติ</span>
+        <button type="button" onclick="adjustFontScale(1)" aria-label="เพิ่มขนาดตัวอักษร" class="w-8 h-8 rounded-full flex items-center justify-center text-light-primary hover:bg-light-primary-tint">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">ก+</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+      <section>
+        <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">รับเข้าพัสดุ/ครุภัณฑ์</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">สแกนคิวอาร์โค้ดข้างกล่องหรือกรอกรหัสครุภัณฑ์ด้วยตนเอง</p>
+      </section>
+
+      <!-- QR Code Scanner Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col items-center gap-gutter-md">
+        <div class="w-full h-44 rounded-md bg-light-surface-container-low border-2 border-dashed border-light-primary flex flex-col items-center justify-center gap-gutter-sm px-4 text-center">
+          <div class="w-16 h-16 rounded-lg bg-light-primary-tint text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[36px]" aria-hidden="true">qr_code_scanner</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            วางคิวอาร์โค้ดให้อยู่ในกรอบเพื่ออ่านรหัสอัตโนมัติ
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="simulateQrScan()" class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">สแกน QR Code (จำลอง)</span>
+        </button>
+      </section>
+
+      <!-- Manual Code Entry Form -->
+      <form id="receive-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">กรอกรหัสรับเข้าด้วยตนเอง</h3>
+
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">รหัสครุภัณฑ์ / พัสดุ</span>
+          <input id="asset-code" type="text" required placeholder="เช่น EQ-GER-0158" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">ชื่อรายการครุภัณฑ์</span>
+          <input id="asset-name" type="text" required placeholder="เช่น เครื่องวัดออกซิเจนปลายนิ้ว" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">สถานที่จัดเก็บ</span>
+          <select id="asset-ward" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-lg focus:border-light-primary focus:ring-2 focus:ring-light-primary-tint">
+            <option value="หอผู้ป่วยสูงอายุ 1">หอผู้ป่วยสูงอายุ 1</option>
+            <option value="หอผู้ป่วยสูงอายุ 2">หอผู้ป่วยสูงอายุ 2</option>
+            <option value="ห้องตรวจผู้สูงอายุ">ห้องตรวจผู้สูงอายุ</option>
+          </select>
+        </label>
+
+        <!-- Photo Attachment Field -->
+        <div class="flex flex-col gap-gutter-xs w-full">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">รูปถ่ายพัสดุ/ครุภัณฑ์</span>
+          <input id="asset-photo" type="file" accept="image/*" capture="environment" class="hidden">
+          <label for="asset-photo" id="asset-photo-dropzone" class="w-full min-h-[104px] rounded-md bg-light-surface-container-low border border-dashed border-light-primary p-gutter-md flex flex-col items-center justify-center gap-1.5 cursor-pointer hover:bg-light-primary-tint transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">add_a_photo</span>
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">แตะเพื่อถ่ายรูปหรือเลือกรูปจากเครื่อง</span>
+          </label>
+          <div id="asset-photo-preview-wrap" class="hidden relative w-full rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <img id="asset-photo-preview" src alt="ตัวอย่างรูปถ่ายพัสดุ/ครุภัณฑ์" class="w-full h-40 object-cover">
+            <button type="button" onclick="clearAssetPhoto()" aria-label="ลบรูปถ่าย" class="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-error flex items-center justify-center hover:bg-light-error-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">บันทึกการรับเข้า</span>
+        </button>
+
+        <div id="receive-toast" class="hidden p-3 rounded-md bg-success-container text-on-success-container flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+          <span id="receive-toast-text" class="font-label text-label-sm" data-design-text-token="label-sm">บันทึกรับเข้าเรียบร้อยแล้ว</span>
+        </div>
+      </form>
+    </main>
+
+    <!-- Bottom Shortcut Navigation Bar (5 Tabs) -->
+    <nav aria-label="เมนูลัดหลัก" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-1.5 py-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <a href="../equipment-list/EquipmentList.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">รายการ</span>
+        </a>
+        <a href="../receive-asset/ReceiveAsset.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-md bg-light-primary-tint text-light-primary">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">qr_code_scanner</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">รับเข้า</span>
+        </a>
+        <a href="../borrow-return/BorrowReturn.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">swap_horiz</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ยืม/คืน</span>
+        </a>
+        <a href="../calendar-audit/CalendarAudit.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">ตรวจนับ</span>
+        </a>
+        <a href="../summary-report/SummaryReport.html" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">สรุปผล</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const SCALES = [
+      { value: 0.9, label: 'เล็ก' },
+      { value: 1.0, label: 'ปกติ' },
+      { value: 1.15, label: 'ใหญ่' },
+      { value: 1.3, label: 'ใหญ่มาก' }
+    ];
+    let scaleIdx = 1;
+    try {
+      const saved = localStorage.getItem('gac_font_scale_idx');
+      if (saved !== null && SCALES[Number(saved)]) scaleIdx = Number(saved);
+      const user = localStorage.getItem('gac_username');
+      if (user) document.getElementById('active-username').textContent = user;
+    } catch (e) {}
+
+    function applyFontScale() {
+      const scale = SCALES[scaleIdx].value;
+      document.querySelectorAll('[data-design-text-token]').forEach((el) => {
+        if (!el.dataset.baseSize) {
+          const cs = getComputedStyle(el);
+          el.dataset.baseSize = parseFloat(cs.fontSize);
+          el.dataset.baseLine = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+        }
+        el.style.fontSize = (parseFloat(el.dataset.baseSize) * scale).toFixed(1) + 'px';
+        el.style.lineHeight = (parseFloat(el.dataset.baseLine) * scale).toFixed(1) + 'px';
+      });
+      document.getElementById('font-scale-label').textContent = SCALES[scaleIdx].label;
+    }
+
+    function adjustFontScale(delta) {
+      scaleIdx = Math.max(0, Math.min(SCALES.length - 1, scaleIdx + delta));
+      try { localStorage.setItem('gac_font_scale_idx', String(scaleIdx)); } catch (e) {}
+      applyFontScale();
+    }
+
+    function simulateQrScan() {
+      document.getElementById('asset-code').value = 'EQ-GER-0158';
+      document.getElementById('asset-name').value = 'เครื่องวัดออกซิเจนปลายนิ้ว (Pulse Oximeter)';
+      const toast = document.getElementById('receive-toast');
+      document.getElementById('receive-toast-text').textContent = 'อ่าน QR Code สำเร็จ: EQ-GER-0158';
+      toast.classList.remove('hidden');
+    }
+
+    document.getElementById('receive-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const code = document.getElementById('asset-code').value.trim();
+      const toast = document.getElementById('receive-toast');
+      document.getElementById('receive-toast-text').textContent = `บันทึกรับเข้า ${code} เรียบร้อยแล้ว`;
+      toast.classList.remove('hidden');
+    });
+
+    document.getElementById('asset-photo').addEventListener('change', function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+      document.getElementById('asset-photo-preview').src = URL.createObjectURL(file);
+      document.getElementById('asset-photo-dropzone').classList.add('hidden');
+      document.getElementById('asset-photo-preview-wrap').classList.remove('hidden');
+    });
+
+    function clearAssetPhoto() {
+      document.getElementById('asset-photo').value = '';
+      document.getElementById('asset-photo-preview').src = '';
+      document.getElementById('asset-photo-preview-wrap').classList.add('hidden');
+      document.getElementById('asset-photo-dropzone').classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', applyFontScale);
+  </script>
+
+
+</body></html>
